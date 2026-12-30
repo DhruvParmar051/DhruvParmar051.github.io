@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dhruv Parmar — Data Science &amp; ML Engineer</title>
+<title>Dhruv Parmar | Language Models, Agents and Evaluation</title>
+<meta name="description" content="Dhruv Parmar, M.Sc. Data Science student at Dhirubhai Ambani University. Research projects on small language models, LLM agents, safety and evaluation." />
+<meta property="og:title" content="Dhruv Parmar" />
+<meta property="og:description" content="Research projects on small language models, LLM agents, safety and evaluation." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://dhruvparmar051.github.io/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
@@ -18,8 +23,8 @@
     --accent: #3afaac;
     --accent2: #1db87a;
     --text: #e8ede9;
-    --muted: #7a8c82;
-    --muted2: #4d5c54;
+    --muted: #93a59b;
+    --muted2: #7b8c83;
     --mono: 'IBM Plex Mono', monospace;
     --sans: 'IBM Plex Sans', sans-serif;
   }
@@ -161,7 +166,7 @@
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
     gap: 1px;
     border: 1px solid var(--border);
   }
@@ -195,6 +200,9 @@
   .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
   .tag { font-family: var(--mono); font-size: 10px; color: var(--muted2); border: 1px solid var(--border2); padding: 0.2rem 0.6rem; letter-spacing: 0.05em; }
 
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .section-title-sub { margin-top: 4rem; }
+  section { scroll-margin-top: 3.5rem; }
   .project-link { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.4rem; }
   .project-link::after { content: '→'; transition: transform 0.2s; }
   .project-link:hover::after { transform: translateX(4px); }
@@ -240,7 +248,7 @@
 
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 1px;
     border: 1px solid var(--border);
   }
@@ -262,7 +270,7 @@
   .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.06em; }
   .stat-value { font-family: var(--mono); font-size: 13px; color: var(--accent); font-weight: 500; }
 
-  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; border: 1px solid var(--border); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1px; border: 1px solid var(--border); }
   .cert-item { background: var(--bg1); padding: 1.25rem 1.5rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .cert-name { font-family: var(--mono); font-size: 12px; color: var(--text); font-weight: 500; margin-bottom: 0.25rem; line-height: 1.4; }
   .cert-issuer { font-family: var(--mono); font-size: 11px; color: var(--muted2); }
@@ -289,11 +297,18 @@
 
   @media (max-width: 600px) {
     nav { padding: 1rem 1.25rem; }
-    .nav-links { gap: 1.25rem; }
+    nav { flex-wrap: wrap; gap: 0.5rem 1rem; }
+    .nav-links { gap: 0.4rem 1rem; flex-wrap: wrap; }
+    .nav-links a { font-size: 11px; letter-spacing: 0; }
     section { padding: 3.5rem 1.25rem; }
     .hero { padding: 6rem 1.25rem 3rem; }
     .exp-item { grid-template-columns: 1fr; }
     .exp-date, .exp-location { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -312,12 +327,12 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">ML · Systems · Data Science</div>
+    <div class="hero-tag">Language Models · Agents · Evaluation</div>
     <h1>Dhruv<br><span class="accent">Parmar</span><span class="cursor"></span></h1>
     <p class="hero-desc">
-      M.Sc Data Science @ Dhirubhai Ambani University. Building at the intersection of
-      machine learning, storage systems, and quantitative finance —
-      I care about correctness, efficiency, and things that actually work in production.
+      M.Sc. Data Science student at Dhirubhai Ambani University. I train small language models
+      from scratch, study how information is lost between LLM agents, and test whether the
+      evaluations behind those results can be trusted.
     </p>
     <div class="hero-links">
       <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -340,88 +355,144 @@
 
 <section id="projects">
   <div class="section-label">// selected work</div>
-  <div class="section-title">Projects</div>
-
+  <h2 class="section-title">Research Projects</h2>
   <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-type">Pretraining · Small LMs</div>
+      <h3 class="project-name">Syrinx</h3>
+      <p class="project-desc">Llama-layout language models written from scratch in PyTorch with my own 32K BPE tokenizer, at 10M, 50M and 125M parameters. The 125M model saw 2.5B FineWeb-Edu tokens on one GPU and scores 50.7% on ARC-Easy (chance: 25%). Benchmarks are also reported on contamination-free subsets.</p>
+      <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">BPE</span><span class="tag">Hugging Face</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/syrinx-lm" class="project-link" target="_blank" rel="noopener" aria-label="Syrinx: Repo">Repo</a>
+        <a href="https://huggingface.co/DhruvParmar051/syrinx-125m" class="project-link" target="_blank" rel="noopener" aria-label="Syrinx: 125M model">125M model</a>
+      </div>
+    </div>
 
     <div class="project-card">
-      <div class="project-type">RAG · NLP</div>
-      <div class="project-name">AegisRAG</div>
-      <p class="project-desc">Retrieval-augmented generation system focused on faithfulness and context integrity. Designed with production reliability as a first-class constraint.</p>
-      <div class="project-tags">
-        <span class="tag">RAG</span><span class="tag">LLM</span><span class="tag">Python</span><span class="tag">Vector DB</span>
+      <div class="project-type">LLM Safety · Multilingual</div>
+      <h3 class="project-name">Safety Doesn&#x27;t Translate</h3>
+      <p class="project-desc">Adding 100 harmful English examples to a fine-tune of Tiny Aya (3.35B) raised harmful replies across 8 languages from 1.7% to 44.8%. Restoring 5% of the weights cut that to 2.8% in 1.1 GPU minutes. Safety retraining reached 1.3% but took 42 minutes and refused 15.8% of safe requests. Lexsi Labs hackathon, with Falak Parmar.</p>
+      <div class="project-tags"><span class="tag">LoRA</span><span class="tag">Tiny Aya</span><span class="tag">Llama Guard</span><span class="tag">Human audit</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/safety-doesnt-translate" class="project-link" target="_blank" rel="noopener" aria-label="Safety Doesn&#x27;t Translate: Repo">Repo</a>
+        <a href="https://huggingface.co/spaces/DhruvParmar051/safety-doesnt-translate" class="project-link" target="_blank" rel="noopener" aria-label="Safety Doesn&#x27;t Translate: Demo">Demo</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/AegisRAG" class="project-link" target="_blank" rel="noopener">View repo</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Tokenization · Efficiency</div>
+      <h3 class="project-name">LeanVocab</h3>
+      <p class="project-desc">Can a smaller vocabulary match BERT&#x27;s 30,522 tokens in a MiniLM-sized encoder? A trimmed 16k vocabulary reached 1.136 bits per byte against 1.241 for the control, with 25% fewer parameters. One seed so far; seed variance is not yet measured.</p>
+      <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">MLX</span><span class="tag">BPE / Unigram / WordPiece</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/leanvocab" class="project-link" target="_blank" rel="noopener" aria-label="LeanVocab: Repo">Repo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">LLM Monitoring</div>
+      <h3 class="project-name">Driftwatch</h3>
+      <p class="project-desc">Detects silent changes in deployed language models from their answers alone, without labels at detection time. Thresholds are calibrated on healthy data and frozen before scoring. In a pre-registered blind check, our accuracy checker matched the team&#x27;s hand labels on 96.2% of answers. I led a team of four.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">SciPy</span><span class="tag">Pre-registration</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/driftwatch" class="project-link" target="_blank" rel="noopener" aria-label="Driftwatch: Repo">Repo</a>
+        <a href="https://github.com/DhruvParmar051/driftwatch/blob/main/report.md" class="project-link" target="_blank" rel="noopener" aria-label="Driftwatch: Report">Report</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Agents · MCP</div>
+      <h3 class="project-name">RunDoctor</h3>
+      <p class="project-desc">An MCP server for diagnosing ML training runs, and a study of how well local models use it. Better tool descriptions raised qwen3:8b task success from 48% to 74% on 40 tasks, with three repeats and deterministic scoring.</p>
+      <div class="project-tags"><span class="tag">MCP</span><span class="tag">Tool use</span><span class="tag">Ollama</span><span class="tag">Evaluation</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/RunDoctor" class="project-link" target="_blank" rel="noopener" aria-label="RunDoctor: Repo">Repo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Agents · Code repair</div>
+      <h3 class="project-name">CodeHealer</h3>
+      <p class="project-desc">A code-repair agent built without an orchestration framework. Repair prompts matched to the error type solved 127 of 164 HumanEval problems, against 121 with raw error feedback and 118 with no repair. Single greedy run.</p>
+      <div class="project-tags"><span class="tag">Agents</span><span class="tag">HumanEval</span><span class="tag">DeepSeek-Coder-V2</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/CodeHealer" class="project-link" target="_blank" rel="noopener" aria-label="CodeHealer: Repo">Repo</a>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title section-title-sub">Earlier Work</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-type">RAG · NLP</div>
+      <h3 class="project-name">AegisRAG</h3>
+      <p class="project-desc">Customer-support question answering that runs locally, cites its sources and escalates when its confidence is low. Hybrid retrieval, reranking, and a generator tuned with SFT and DPO.</p>
+      <div class="project-tags"><span class="tag">RAG</span><span class="tag">DPO</span><span class="tag">ChromaDB</span><span class="tag">FastAPI</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/AegisRAG" class="project-link" target="_blank" rel="noopener" aria-label="AegisRAG: Repo">Repo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-type">Forecasting · Reliability</div>
+      <h3 class="project-name">Aircraft Engine Failure Forecasting</h3>
+      <p class="project-desc">Remaining-useful-life prediction on NASA CMAPSS FD004, comparing 18 models. The best, a Transformer, reached an RMSE of 14.42 cycles. Quantile models add calibrated prediction intervals. Course project, team of four.</p>
+      <div class="project-tags"><span class="tag">Transformer</span><span class="tag">Time series</span><span class="tag">Conformal calibration</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/Aircraft-Engine-Failure-Forecasting" class="project-link" target="_blank" rel="noopener" aria-label="Aircraft Engine Failure Forecasting: Repo">Repo</a>
+      </div>
     </div>
 
     <div class="project-card">
       <div class="project-type">Systems · Storage</div>
-      <div class="project-name">RocksDB SSTable Analysis</div>
-      <p class="project-desc">Deep-dive analysis of RocksDB SSTable internals — compaction behavior, read amplification patterns, and key-level access profiling.</p>
-      <div class="project-tags">
-        <span class="tag">RocksDB</span><span class="tag">LSM Tree</span><span class="tag">C++</span><span class="tag">Systems</span>
+      <h3 class="project-name">RocksDB SSTable Analysis</h3>
+      <p class="project-desc">Annotated the SSTable source and measured five design choices with db_bench: restart interval, Bloom filters, block size, block cache under skewed access, and write amplification.</p>
+      <div class="project-tags"><span class="tag">RocksDB</span><span class="tag">LSM tree</span><span class="tag">Benchmarking</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/rocksdb-sstable-analysis" class="project-link" target="_blank" rel="noopener" aria-label="RocksDB SSTable Analysis: Repo">Repo</a>
+        <a href="https://github.com/DhruvParmar051/rocksdb-sstable-analysis/blob/main/REPORT.md" class="project-link" target="_blank" rel="noopener" aria-label="RocksDB SSTable Analysis: Report">Report</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/rocksdb-sstable-analysis" class="project-link" target="_blank" rel="noopener">View repo</a>
     </div>
 
     <div class="project-card">
       <div class="project-type">ML · Risk</div>
-      <div class="project-name">P2P Lending Risk Management</div>
-      <p class="project-desc">High-performance loan repayment prediction for P2P lending platforms. Stacking ensemble of XGBoost, LightGBM, and CatBoost, evaluated on AUC-ROC and Precision-Recall.</p>
-      <div class="project-tags">
-        <span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span><span class="tag">Ensemble</span>
+      <h3 class="project-name">P2P Lending Risk</h3>
+      <p class="project-desc">Loan default prediction on Lending Club data (2007–2020) with a stacked ensemble of XGBoost, LightGBM and CatBoost. Team project.</p>
+      <div class="project-tags"><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">CatBoost</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/peer_to_peer_lending_risk_management" class="project-link" target="_blank" rel="noopener" aria-label="P2P Lending Risk: Repo">Repo</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/peer_to_peer_lending_risk_management" class="project-link" target="_blank" rel="noopener">View repo</a>
     </div>
 
     <div class="project-card">
-      <div class="project-type">ML · Finance</div>
-      <div class="project-name">Portfolio Optimization with ML</div>
-      <p class="project-desc">ML-driven portfolio construction combining modern portfolio theory with learned covariance estimators and regime-aware allocation strategies.</p>
-      <div class="project-tags">
-        <span class="tag">Quant Finance</span><span class="tag">Optimization</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span>
+      <div class="project-type">Data Engineering</div>
+      <h3 class="project-name">Book Recommendation System</h3>
+      <p class="project-desc">A resumable ETL pipeline that cleans and deduplicates book records, enriches them through the Google Books API, and serves embedding-based recommendations. Team project.</p>
+      <div class="project-tags"><span class="tag">FastAPI</span><span class="tag">FAISS</span><span class="tag">SQLite</span><span class="tag">Streamlit</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/book-recommendation-system" class="project-link" target="_blank" rel="noopener" aria-label="Book Recommendation System: Repo">Repo</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/portfolio_optimization-ml" class="project-link" target="_blank" rel="noopener">View repo</a>
     </div>
 
     <div class="project-card">
-      <div class="project-type">ML · Reliability</div>
-      <div class="project-name">Aircraft Engine Failure Forecasting</div>
-      <p class="project-desc">Predictive maintenance for turbofan engines using the CMAPSS dataset. Time-series RUL estimation with uncertainty-aware forecasting.</p>
-      <div class="project-tags">
-        <span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">RUL</span><span class="tag">Predictive Maintenance</span>
+      <div class="project-type">ML · Classification</div>
+      <h3 class="project-name">Credit Card Fraud Detection</h3>
+      <p class="project-desc">Fraud classification on Kaggle&#x27;s credit card transactions dataset. Compares several scikit-learn and boosting models and serves the best through a Flask app.</p>
+      <div class="project-tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Flask</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/Credit_Card_Fraud_Detection" class="project-link" target="_blank" rel="noopener" aria-label="Credit Card Fraud Detection: Repo">Repo</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/Aircraft-Engine-Failure-Forecasting" class="project-link" target="_blank" rel="noopener">View repo</a>
     </div>
 
     <div class="project-card">
-      <div class="project-type">Algorithms · Systems</div>
-      <div class="project-name">PageRank Implementation</div>
-      <p class="project-desc">PageRank from scratch on Stanford's Google Web Graph (millions of directed edges). Adjacency-list representation with convergence-optimized iterative ranking.</p>
-      <div class="project-tags">
-        <span class="tag">Graph Algorithms</span><span class="tag">DSA</span><span class="tag">Python</span><span class="tag">Large Scale</span>
+      <div class="project-type">Algorithms</div>
+      <h3 class="project-name">PageRank Implementation</h3>
+      <p class="project-desc">PageRank from scratch on a web graph, alongside BFS- and DFS-based ranking for comparison. Team project.</p>
+      <div class="project-tags"><span class="tag">Graph algorithms</span><span class="tag">Python</span></div>
+      <div class="project-links">
+        <a href="https://github.com/DhruvParmar051/ranking_of_webpage" class="project-link" target="_blank" rel="noopener" aria-label="PageRank Implementation: Repo">Repo</a>
       </div>
-      <a href="https://github.com/DhruvParmar051/ranking_of_webpage" class="project-link" target="_blank" rel="noopener">View repo</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-type">ML · Systems</div>
-      <div class="project-name">Book Recommendation System</div>
-      <p class="project-desc">Production-grade recommendation pipeline: ETL ingestion, Google Books enrichment, deduplication, FastAPI backend, SQL storage, and modular resume-safe execution.</p>
-      <div class="project-tags">
-        <span class="tag">FastAPI</span><span class="tag">ETL</span><span class="tag">Recommender</span><span class="tag">PostgreSQL</span>
-      </div>
-      <a href="https://github.com/DhruvParmar051/book-recommendation-system" class="project-link" target="_blank" rel="noopener">View repo</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-type">ML · Risk</div>
-      <div class="project-name">Credit Default Risk Management</div>
-      <p class="project-desc">Credit risk prediction using financial, demographic, and behavioural features. SMOTE for class imbalance, high recall on default class to minimize lender exposure.</p>
-      <div class="project-tags">
-        <span class="tag">Logistic Regression</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">SMOTE</span>
-      </div>
-      <a href="https://github.com/DhruvParmar051/Credit_Card_Fraud_Detection" class="project-link" target="_blank" rel="noopener">View repo</a>
     </div>
 
   </div>
@@ -429,9 +500,24 @@
 
 <section id="experience">
   <div class="section-label">// work history</div>
-  <div class="section-title">Experience</div>
+  <h2 class="section-title">Experience</h2>
 
   <div class="exp-list">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-role">Student Researcher</div>
+        <div class="exp-company">Knowledge Discovery &amp; Management Lab, Dhirubhai Ambani University</div>
+      </div>
+      <div>
+        <div class="exp-date">Apr 2026 – Present</div>
+        <div class="exp-location">Gandhinagar, Gujarat</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Working with Prof. Sourish Dasgupta on multi-agent LLM pipelines: whether evidence found by the first agent survives each handoff and still shapes the final answer.</li>
+        <li>Built evidence tracing and counterfactual replay for multi-stage chains, with decision rules pre-registered and LLM judges validated against blind human audits.</li>
+      </ul>
+    </div>
 
     <div class="exp-item">
       <div>
@@ -470,93 +556,98 @@
 
 <section id="skills">
   <div class="section-label">// technical stack</div>
-  <div class="section-title">Skills</div>
+  <h2 class="section-title">Skills</h2>
 
   <div class="skills-grid">
     <div class="skill-group">
-      <div class="skill-group-name">Languages</div>
+      <h3 class="skill-group-name">Languages</h3>
       <ul class="skill-list">
         <li>Python</li>
+        <li>SQL</li>
+        <li>Bash</li>
         <li>C++</li>
         <li>Java</li>
-        <li>SQL</li>
         <li>JavaScript / TypeScript</li>
       </ul>
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-name">ML / AI</div>
+      <h3 class="skill-group-name">Pretraining</h3>
       <ul class="skill-list">
-        <li>PyTorch</li>
+        <li>PyTorch / CUDA</li>
+        <li>Tokenizer training</li>
+        <li>Mixed precision</li>
+        <li>Contamination scans</li>
+        <li>lm-evaluation-harness</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3 class="skill-group-name">Post-training &amp; Inference</h3>
+      <ul class="skill-list">
+        <li>Transformers / PEFT / TRL</li>
+        <li>LoRA, SFT, DPO</li>
+        <li>4-bit quantization</li>
+        <li>vLLM / Ollama</li>
+        <li>MLX</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3 class="skill-group-name">Evaluation</h3>
+      <ul class="skill-list">
+        <li>Ablation studies</li>
+        <li>Pre-registration</li>
+        <li>Bootstrap CIs</li>
+        <li>McNemar / Holm tests</li>
+        <li>LLM judges &amp; human audits</li>
+      </ul>
+    </div>
+
+    <div class="skill-group">
+      <h3 class="skill-group-name">ML &amp; Data</h3>
+      <ul class="skill-list">
         <li>scikit-learn</li>
         <li>XGBoost / LightGBM / CatBoost</li>
-        <li>RAG Architectures</li>
-        <li>Feature Engineering</li>
-        <li>Hyperparameter Tuning</li>
-      </ul>
-    </div>
-
-    <div class="skill-group">
-      <div class="skill-group-name">Data</div>
-      <ul class="skill-list">
-        <li>Pandas / NumPy</li>
+        <li>Pandas / NumPy / SciPy</li>
         <li>Matplotlib / Seaborn</li>
-        <li>EDA &amp; Statistical Analysis</li>
-        <li>ETL Pipeline Design</li>
+        <li>ETL pipelines</li>
       </ul>
     </div>
 
     <div class="skill-group">
-      <div class="skill-group-name">Web &amp; APIs</div>
+      <h3 class="skill-group-name">Backend &amp; Infra</h3>
       <ul class="skill-list">
         <li>FastAPI / Flask</li>
-        <li>React.js / Node.js</li>
-        <li>Express.js</li>
-        <li>Tailwind CSS</li>
-      </ul>
-    </div>
-
-    <div class="skill-group">
-      <div class="skill-group-name">Databases</div>
-      <ul class="skill-list">
-        <li>MySQL / PostgreSQL</li>
+        <li>React / Node.js</li>
+        <li>PostgreSQL / MySQL / SQLite</li>
         <li>MongoDB</li>
-        <li>SQLite</li>
-        <li>RocksDB</li>
+        <li>Docker, AWS, Azure</li>
+        <li>Slurm, Git, Linux</li>
       </ul>
     </div>
 
-    <div class="skill-group">
-      <div class="skill-group-name">Infra &amp; Cloud</div>
-      <ul class="skill-list">
-        <li>Docker</li>
-        <li>AWS / Azure</li>
-        <li>Git / GitHub</li>
-        <li>Linux Shell</li>
-        <li>Postman</li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <section id="about">
   <div class="section-label">// about me</div>
-  <div class="section-title">Background</div>
+  <h2 class="section-title">Background</h2>
 
   <div class="about-inner">
     <div class="about-text">
       <p>
-        M.Sc Data Science student at Dhirubhai Ambani University (formerly DA-IICT), Gandhinagar.
-        Previously completed a B.E. from L.D. College of Engineering, Ahmedabad (CPI 7.99).
+        M.Sc. Data Science student at Dhirubhai Ambani University (formerly DA-IICT), Gandhinagar,
+        graduating in May 2027. Before that, a B.E. in Information Technology from
+        L.D. College of Engineering, Ahmedabad (2020–2024, CPI 7.99).
       </p>
       <p>
-        My work spans production ML pipelines, storage system internals, and quantitative risk models.
-        I care about correctness before cleverness — if a system works but I don't understand why,
-        that's not good enough.
+        My research interests are small, efficient language models and agentic LLM systems,
+        especially how information is kept or lost between agents.
       </p>
       <p>
-        Currently focused on RAG system reliability (AegisRAG), long-context faithfulness evaluation,
-        and RocksDB compaction analysis. Open to research roles and SWE positions at the edge of ML and systems.
+        I care about correctness before cleverness. If a system works but I don't understand why,
+        that's not good enough. Open to research roles and engineering positions in ML.
       </p>
 
       <div style="margin-top: 2rem;">
@@ -596,16 +687,16 @@
         <span class="stat-value">DA University</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Since</span>
-        <span class="stat-value">2025 – Present</span>
+        <span class="stat-label">Years</span>
+        <span class="stat-value">2025 – May 2027 (expected)</span>
       </div>
       <div class="stat">
         <span class="stat-label">Focus</span>
-        <span class="stat-value">ML · Systems · Quant</span>
+        <span class="stat-value">Small LMs · Agents · Evaluation</span>
       </div>
       <div class="stat">
         <span class="stat-label">Languages</span>
-        <span class="stat-value">Python · C++ · SQL</span>
+        <span class="stat-value">Python · SQL · Bash</span>
       </div>
       <div class="stat">
         <span class="stat-label">Location</span>
@@ -621,13 +712,13 @@
 
 <section id="contact">
   <div class="section-label">// get in touch</div>
-  <div class="section-title">Contact</div>
+  <h2 class="section-title">Contact</h2>
 
   <div class="contact-inner">
     <div class="contact-copy">
       <p>
         Open to research collaborations, engineering roles, and technically interesting problems.
-        If what you're working on sits at the edge of ML and systems, I'm probably interested.
+        If you're working on small language models, agents or evaluation, I'd like to hear from you.
       </p>
     </div>
 
@@ -649,7 +740,7 @@
 </section>
 
 <footer>
-  <p>dhruv parmar · msc data science · gandhinagar, india · 2026</p>
+  <p>dhruv parmar · msc data science · gandhinagar, india · updated december 2026</p>
 </footer>
 
 </body>
